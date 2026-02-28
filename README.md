@@ -9,6 +9,7 @@ Skills、Rules 与 Subagent 定义：来自 [creatures](https://github.com/shinj
 | **skills/** | Cursor Skills（小红书发布、生活图生成技巧等） |
 | **rules/** | Cursor Rules（生图方式偏好、Nano Banana / Gemini API） |
 | **agents/** | Subagent 定义（小红书发布子代理、ID 卡/生活图生图子代理等） |
+| **scripts/** | Skills/Agents 依赖的可执行脚本（发布、读评论、探索、创作数据、生图示例） |
 
 ## 内容概览
 
@@ -30,8 +31,8 @@ Skills、Rules 与 Subagent 定义：来自 [creatures](https://github.com/shinj
 ## 使用说明
 
 - 将本仓库 **skills**、**rules**、**agents** 拷贝到你的项目对应位置（如 `.cursor/skills`、`.cursor/rules`、`.cursor/agents`），或通过 Cursor 的 Skill/Rule/Agent 配置引用。
-- 小红书发布依赖项目内的 `scripts/publish_xhs.mjs` 与发布队列；生图依赖 `.env` 中的 `GEMINI_API_KEY` 及可选 `IMAGE_API=banana2`。
-- 路径与脚本名（如 `docs/creatures/...`、`scripts/update_images_index.mjs`）为原项目约定，接入时可按需调整。
+- **脚本**：本仓库已包含 `scripts/` 目录（`publish_xhs.mjs`、xhs 探索/读评论/创作数据、生图示例等），在项目根执行 `node scripts/xxx.mjs`。详见 `scripts/README.md`。
+- `publish_xhs.mjs` 依赖发布队列与 `docs/creatures/images/index.json`（或自改路径）；生图依赖 `.env` 中 `GEMINI_API_KEY` 及可选 `IMAGE_API=banana2`。
 
 ## 来源
 
