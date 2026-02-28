@@ -1,0 +1,113 @@
+---
+description: 生物图片生成方式偏好设置
+alwaysApply: true
+---
+
+# 生物图片生成方式偏好
+
+## 首选方式：API 直连（Gemini 或 Banana2）
+
+所有生物图片生成**必须优先使用 REST API**（Gemini 或 Banana2），不使用浏览器自动化。
+
+### API 切换：Banana2（Nano Banana 2 模型）
+
+与「Nano Banana」同一套 Google API，仅更换模型 ID 即可切换为 Banana2（Pro）：
+
+- **开关**：`.env` 中设置 `IMAGE_API=banana2` 时，生图使用 **Nano Banana 2** 模型
+- **端点**：同上（Google Gemini），`https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`
+- **认证**：同上，使用 `GEMINI_API_KEY`（`?key={API_KEY}` 或 Header `x-goog-api-key`）
+- **模型**：
+  - `IMAGE_API=banana2` → 使用 **`gemini-3-pro-image-preview`**（Nano Banana 2 / Pro，质量更高）
+  - 未设置或其它值 → 使用 **`gemini-2.5-flash-image`**（Nano Banana 原版，速度快）
+
+**测试切换**：运行 `node scripts/lifestyle_model_comparison.mjs` 可对同一提示词用两模型各生成一张并打开 `temp_assets/model_comparison/comparison.html` 对比（2.5-flash vs 3-pro）。
+
+### API 配置：Gemini（统一）
+
+- **API Key**：从项目根目录 `.env` 读取 `GEMINI_API_KEY`
+- **推荐模型**（按是否切换 Banana2）：
+  - `IMAGE_API=banana2` → `gemini-3-pro-image-preview`（Nano Banana 2）
+  - 否则 → `gemini-2.5-flash-image`（Nano Banana）；备选 `gemini-2.0-flash-exp-image-generation`
+- **端点**：`https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`
+- **认证**：URL 参数 `?key={API_KEY}` 或 Header `x-goog-api-key: {API_KEY}`
+
+### 模型 404 时 fallback 策略（PAT-031）
+
+若调用返回 **404**（模型名错误或已下线），**必须**按以下顺序处理：
+
+1. 先调 **ListModels** 查询可用模型：  
+   `GET https://generativelanguage.googleapis.com/v1beta/models?key={API_KEY}`
+2. 从响应 `models[]` 中筛选 `supportedGenerationMethods` 含 `generateContent` 且名称含 `image` 的模型
+3. 按推荐顺序重试：优先 `gemini-2.5-flash-image`、其次 `gemini-2.0-flash-exp-image-generation`，再选列表中其它可用 image 模型
+4. 若仍无可用模型，中止并返回失败，禁止盲目重试原错误模型名
+
+### 调用模式
+
+```javascript
+// 文生图（带参考图）
+const body = {
+  contents: [{ parts: [
+    { inline_data: { mime_type: 'image/png', data: '<base64_ref_image>' } },  // 参考图
+    { text: '<prompt>' }
+  ]}],
+  generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+};
+const resp = await fetch(`${API_URL}?key=${API_KEY}`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body)
+});
+// 响应中 inlineData.data 为 base64 编码的图片
+```
+
+### 保存与校验
+
+1. 从 `response.candidates[0].content.parts` 中找到 `inlineData`
+2. `Buffer.from(inlineData.data, 'base64')` 解码
+3. 校验 magic bytes（PNG: `89504e47` / JPEG: `ffd8ff`）
+4. 写入目标路径
+5. `file` 命令二次验证
+
+### 参考脚本
+
+`scripts/generate_menna_batch3_api.mjs` — 完整示例（Gemini），包含参考图加载、批量生成、magic bytes 校验。切换 Banana2 时在 `.env` 设 `IMAGE_API=banana2`，脚本用同一端点、同一 Key，仅将 `model` 改为 `gemini-3-pro-image-preview`。
+
+## 调用链路（PAT-021）
+
+**强制链路**：主流程 → subagent → API / 脚本。
+
+- **主流程**：只负责准备提示词、路径与任务描述，**委派**对应 subagent；**禁止**直接执行 `scripts/generate_*.mjs` 等生图脚本。
+- **Subagent**：负责实际生图，可内部直接调用 Gemini API 或执行脚本；主流程不得绕过 subagent 自行生图。
+- 违反链路（主流程直接跑生成脚本）视为 PAT-021 复现。
+
+## 路由决策
+
+- **ID 图**：路径匹配 `**/ID.*` 或 `**/id_cards/**` → 委派给 **creature-id-card-generator** subagent
+- **生活图、发育图、角色写真**：路径匹配 `**/LIFESTYLE.*`、`**/PHOTO.*`、`**/lifestyle/**` → 委派给 **creature-lifestyle-growth-image-generator** subagent
+- **禁止**：将角色写真、多场景图、保存路径含 `PHOTO` 的任务路由至 creature-id-card-generator
+
+主流程中：准备好提示词与路径，交由 subagent 执行即可；**不要在生图时轮询等待**。
+
+## 禁止的方式
+
+- **严禁使用 cursor-ide-browser 进行图片生成**
+- **严禁调用 `browser_install`**
+- **严禁使用 Playwright 浏览器自动化操作 AI Studio**（已废弃，改用 API）
+- **不要**在主流程中直接使用 GenerateImage 工具（若可用）
+- **不要**让用户手动执行生成命令
+
+## Prompt 工程
+
+对于幻想生物（非人类身体结构），**必须**遵循 `skills/fantasy-creature-prompt-engineering/SKILL.md`（若存在）中的技巧。
+
+**图中禁止文字**：生图模型对文字渲染差（易产生乱码或错误），图中不得出现文字。所有生图 prompt **必须**包含：`No text, letters, or labels in the image. 图中禁止出现任何文字、字母或标签。`
+
+**世界观级约束（PAT-037）**：禁止出现现实人类（Homo sapiens）。主流程与 subagent 在构造 prompt 时均应加入「NO real humans」「禁止真人」否定块。**区域区分**：
+- **非陆（影之大陆，WR2.geo.region.umbral_continent）**：若出现类人生物，必须为蛾人（Moth Folk）形态（四臂、蛾翅、羽状触角）。
+- **大浅海（WR2.geo.region.great_shallow_sea）**：**不得出现蛾人**。若出现类人生物，仅可为盐脉人（Salt Vein Folk，CR.aquatic.salt_vein_folk：上半身人形双肢、下半身八条章鱼触手、皮下盐脉纹）；或依生物卡 human_interface 不画类人。大浅海生物的描述词与生活图 prompt 中必须包含「NO Moth Folk」「禁止蛾人」。
+
+## 主流程委派生活图前 checklist（PAT-036）
+
+主流程在委派 creature-lifestyle-growth-image-generator 生成生活图前，应：
+1. 解析场景描述，列出涉及的**其他 CR 生物**（猎物、捕食者、共生、竞争等）
+2. 若存在，将这些生物的 ID 卡路径一并传入 `reference_image_paths` 或任务描述
+3. subagent 会在准备阶段补全缺失；主流程主动提供可减少 subagent 查找开销
