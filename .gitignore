@@ -1,0 +1,10 @@
+# 登录态与浏览器 profile（含敏感信息）
+temp_assets/
+.playwright-xhs-profile/
+
+# 依赖
+node_modules/
+
+# 系统与编辑器
+.DS_Store
+*.log

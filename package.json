@@ -1,0 +1,13 @@
+{
+  "name": "xiaohongshu-autobot",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.49.0"
+  },
+  "scripts": {
+    "login": "node skills/xiaohongshu-login/scripts/xhs_login.mjs",
+    "check-login": "node skills/xiaohongshu-publish/scripts/publish_xhs.mjs --check-login"
+  }
+}
