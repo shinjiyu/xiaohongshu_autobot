@@ -12,9 +12,9 @@
 
 ## 脚本用法（发布）
 
-- `node skills/xiaohongshu-publish/scripts/publish_xhs.mjs`：按项目内队列发布（若有）。
-- `node skills/xiaohongshu-publish/scripts/publish_xhs.mjs --dry-run`：只生成文案不发布。
-- `node skills/xiaohongshu-publish/scripts/publish_xhs.mjs --login-only`：仅打开创作者站登录（不推荐；推荐用本仓库登录技能脚本做双站登录）。
+- `node skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs`：按项目内队列发布（若有）。
+- `node skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs --dry-run`：只生成文案不发布。
+- `node skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs --login-only`：仅打开创作者站登录（不推荐；推荐用本仓库登录技能脚本做双站登录）。
 
 ## 子代理委派参数建议
 

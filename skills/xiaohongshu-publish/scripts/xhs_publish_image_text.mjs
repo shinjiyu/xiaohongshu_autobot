@@ -3,7 +3,7 @@
  * 小红书批量发布脚本 — Playwright + Chrome 持久化 profile
  *
  * 用法（项目根执行）:
- *   node skills/xiaohongshu-publish/scripts/publish_xhs.mjs [--creature=id] [--all] [--dry-run] [--test-upload] [--login-only] [--login-qr] [--check-login] 等
+ *   node skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs [--creature=id] [--all] [--dry-run] [--test-upload] [--login-only] [--login-qr] [--check-login] 等
  *   推荐双站登录：node skills/xiaohongshu-login/scripts/xhs_login.mjs
  */
 import { chromium } from 'playwright';
@@ -66,7 +66,7 @@ const TEST_UPLOAD = args['test-upload'] === 'true';
 const TEST_NO_PUBLISH = args['no-publish'] === 'true';
 
 const PROFILE_DIR = path.join(ROOT, '.playwright-xhs-profile');
-const STATUS_FILE = path.join(ROOT, 'temp_assets', 'xhs_publish_status.json');
+const STATUS_FILE = path.join(ROOT, 'temp_assets', 'xhs_publish_image_text_status.json');
 /** 登录态（xhs_login.mjs 或 --login-qr/--login-only 导出）；无则使用持久化 profile */
 const STORAGE_STATE_FILE = path.join(ROOT, 'temp_assets', 'xhs_storage_state.json');
 

@@ -57,4 +57,4 @@ description: 本仓库 Playwright 使用的统一约束（第一级）。写或�
 
 - **第二级（页面自探索）**：`.cursor/skills/explore-ui-to-script/SKILL.md`、`.cursor/skills/dom-self-explore/SKILL.md`
 - **第三级（小红书）**：`skills/xiaohongshu-login/SKILL.md`、`skills/xiaohongshu-publish/SKILL.md`、`skills/xiaohongshu-comments/SKILL.md`、`skills/xiaohongshu-creator-stats/SKILL.md`
-- **脚本**：`scripts/README.md`；登录 `skills/xiaohongshu-login/scripts/xhs_login.mjs`，发布 `skills/xiaohongshu-publish/scripts/publish_xhs.mjs`，探索 `skills/xiaohongshu-publish/scripts/xhs_explore_publish_forms.mjs` 等
+- **脚本**：`scripts/README.md`；登录 `skills/xiaohongshu-login/scripts/xhs_login.mjs`，发布图文 `skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs`，探索 `skills/xiaohongshu-publish/scripts/xhs_explore_publish_forms.mjs` 等

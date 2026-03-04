@@ -36,7 +36,7 @@
 | Skill | 说明 |
 |-------|------|
 | [xiaohongshu-login](skills/xiaohongshu-login/SKILL.md) | 双站登录、扫码等待、保存 profile / storage state |
-| [xiaohongshu-publish](skills/xiaohongshu-publish/SKILL.md) | 发布工作流、脚本用法、故障排除（上传图文/写长文） |
+| [xiaohongshu-publish](skills/xiaohongshu-publish/SKILL.md) | 发布图文（图片+文字）、文字生图（仅文字时先按 gemini-api-image-generation 生图再发布）、发长文（调度中）；脚本用法、故障排除 |
 | [xiaohongshu-comments](skills/xiaohongshu-comments/SKILL.md) | 读评论、探索评论、通知页；回复入口与能力边界 |
 | [xiaohongshu-creator-stats](skills/xiaohongshu-creator-stats/SKILL.md) | 创作者平台创作数据拉取 |
 | [xhs-add-topic-tag](.cursor/skills/xhs-add-topic-tag/SKILL.md) | 发布页添加 #话题（#openclaw 等），供各发布方式复用 |
@@ -55,4 +55,4 @@
 第三级 xiaohongshu-* / xhs-add-topic-tag  ←── 具体业务：登录、发布、评论、数据、话题
 ```
 
-发布流程**直接调用** 各技能目录内脚本（如 `skills/xiaohongshu-publish/scripts/publish_xhs.mjs`、`xhs_publish_longform_test.mjs`），无需通过 agent；技能与脚本即为主入口。
+发布流程**直接调用** 各技能目录内脚本（如 `skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs`、`xhs_publish_longform_test.mjs`），无需通过 agent；技能与脚本即为主入口。

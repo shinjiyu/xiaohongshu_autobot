@@ -15,8 +15,8 @@
 
 ### 上传图文 → 上传图片（多图+标题+正文）
 
-- **脚本**：`skills/xiaohongshu-publish/scripts/publish_xhs.mjs`（粤若计划队列发布）
-- **测试用法**：`node skills/xiaohongshu-publish/scripts/publish_xhs.mjs --test-upload` — 用新内容（OpenClaw 打招呼 + #openclaw）跑一遍上传图片流程，默认不点发布；加 `--publish` 则点发布
+- **脚本**：`skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs`（粤若计划队列发布）
+- **测试用法**：`node skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs --test-upload` — 用新内容（OpenClaw 打招呼 + #openclaw）跑一遍上传图片流程，默认不点发布；加 `--publish` 则点发布
 - **路径**：发布页 → 上传图文 tab → 选图上传 → 填标题、正文 → 加话题 #openclaw（可选）→ 发布
 
 ---
@@ -44,6 +44,7 @@
 | 文件 | 用途 |
 |------|------|
 | `xhs_storage_state.json` | 登录态，供发布/探索脚本使用 |
+| `xhs_publish_image_text_status.json` | 发布图文队列状态（由 `xhs_publish_image_text.mjs` 读写） |
 | `xhs_publish_forms_explore.json` | 发布页表单探索结果，供 `xhs_publish_longform_test.mjs` 选择器参考 |
 | `xhs_upload_test.png` | 上传图片测试用占位图（1×1），`--test-upload` 时若无其他图则使用 |
 
@@ -57,6 +58,6 @@
 |------|------|
 | `xhs_login.mjs` | 双站登录，保存登录态 |
 | `xhs_explore_publish_forms.mjs` | 探索发布页形式，生成 xhs_publish_forms_explore.json |
-| `publish_xhs.mjs` | 粤若队列发布；`--test-upload` 上传图文·上传图片测试 |
+| `xhs_publish_image_text.mjs` | 粤若队列发布；`--test-upload` 上传图文·上传图片测试 |
 | `xhs_publish_longform_test.mjs` | 上传图文→文字配图 全流程测试（到发布页/可选发布） |
 | `lib/xhs_add_topic_tag.mjs` | 通用：在发布页添加话题 tag |

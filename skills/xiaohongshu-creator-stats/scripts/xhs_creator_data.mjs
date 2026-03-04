@@ -112,7 +112,7 @@ async function main() {
   await page.waitForTimeout(3000);
 
   if (page.url().includes('login') || page.url().includes('passport')) {
-    console.log('❌ 创作者平台未登录。请先运行 node skills/xiaohongshu-login/scripts/xhs_login.mjs 或 node skills/xiaohongshu-publish/scripts/publish_xhs.mjs --login-only 完成登录。');
+    console.log('❌ 创作者平台未登录。请先运行 node skills/xiaohongshu-login/scripts/xhs_login.mjs 或 node skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs --login-only 完成登录。');
     capture.conclusion = { success: false, reason: 'not_logged_in' };
     fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
     fs.writeFileSync(OUT_FILE, JSON.stringify(capture, null, 2), 'utf8');

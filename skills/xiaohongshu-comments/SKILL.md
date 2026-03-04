@@ -42,7 +42,7 @@ description: 【第三级·小红书】读评论（用户端笔记详情）、�
 
 - **入口**：用户端笔记详情页 `www.xiaohongshu.com/explore/<笔记id>`，评论区在笔记下方；每条评论可有「回复」入口。
 - **当前**：项目内**暂无专用「回复评论」自动化脚本**。若需回复，需在用户端页面手动操作，或后续基于 Playwright 在笔记详情页定位评论并填写回复框后提交（需自行实现并注意平台规则）。
-- 登录态与读评论共用：使用 `publish_xhs.mjs --login-only`（或 `--login-qr`）登录后，读评论脚本使用同一 profile 或 `temp_assets/xhs_storage_state.json`。
+- 登录态与读评论共用：使用 `xhs_publish_image_text.mjs --login-only`（或 `--login-qr`）登录后，读评论脚本使用同一 profile 或 `temp_assets/xhs_storage_state.json`。
 
 ---
 

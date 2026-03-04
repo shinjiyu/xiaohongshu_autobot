@@ -47,7 +47,7 @@ description: 【第三级·小红书】双站登录：主站（看回复、发�
 ## 4. 检查登录态
 
 - 发布脚本支持 `--check-login`：用当前 profile 或已保存的 storage state 打开创作者站，看是否被重定向到登录页。  
-  推荐先跑一次本技能登录脚本再发布；需要单独检查时可用 `node skills/xiaohongshu-publish/scripts/publish_xhs.mjs --check-login`。
+  推荐先跑一次本技能登录脚本再发布；需要单独检查时可用 `node skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs --check-login`。
 
 ---
 
@@ -62,5 +62,5 @@ description: 【第三级·小红书】双站登录：主站（看回复、发�
 ## 6. 相关资源
 
 - **登录脚本**：`skills/xiaohongshu-login/scripts/xhs_login.mjs`（推荐）
-- **发布脚本内登录**：`skills/xiaohongshu-publish/scripts/publish_xhs.mjs` 的 `--login-only`、`--login-qr`（仅创作者站或主站单一入口，不保证双站；推荐以本技能登录脚本为准）
+- **发布脚本内登录**：`skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs` 的 `--login-only`、`--login-qr`（仅创作者站或主站单一入口，不保证双站；推荐以本技能登录脚本为准）
 - **发布参考**：`skills/xiaohongshu-publish/reference.md`（可迁移性等）

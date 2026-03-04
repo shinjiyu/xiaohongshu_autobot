@@ -12,19 +12,25 @@
 | [xiaohongshu-login](xiaohongshu-login/SKILL.md) | 双站登录：主站（看回复/发评论）+ 创作者站（发布）；扫码等待 → 自动检测双站 → 保存 profile |
 
 **推荐脚本**：`node skills/xiaohongshu-login/scripts/xhs_login.mjs` — 有头打开主站探索页 → 用户扫码 → 轮询检测主站与创作者站均登录后保存到 `temp_assets/xhs_storage_state.json`。  
-**备用**：`skills/xiaohongshu-publish/scripts/publish_xhs.mjs --login-only` / `--login-qr`（仅单站入口）。  
+**备用**：`skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs --login-only` / `--login-qr`（仅单站入口）。  
 **依赖**：Chrome、Playwright；登录态存 `.playwright-xhs-profile` 或 `temp_assets/xhs_storage_state.json`。
 
 ---
 
 ## 2. 发布
 
+| 方式 | 说明 | 状态 |
+|------|------|------|
+| **发布图文** | 提供图片 + 文字，上传后发布 | ✅ 可用 |
+| **文字生图** | 仅提供文字；先按生图技能（gemini-api-image-generation）生图，再发布图文 | ✅ 可用 |
+| **发长文** | 平台「写长文」tab，标题+正文；相关脚本调度中 | ⏳ 调度中 |
+
 | Skill | 说明 |
 |-------|------|
-| [xiaohongshu-publish](xiaohongshu-publish/SKILL.md) | 发布工作流：脚本用法、故障排除 |
+| [xiaohongshu-publish](xiaohongshu-publish/SKILL.md) | 发布工作流：发布图文、文字生图（关联生图技能）、发长文（调度中）；脚本用法、故障排除 |
 | [xiaohongshu-publish/reference.md](xiaohongshu-publish/reference.md) | 路径、登录态、可迁移性 |
 
-**脚本**：`skills/xiaohongshu-publish/scripts/publish_xhs.mjs`、`xhs_publish_longform_test.mjs`。须遵循第一级 [playwright-constraints](../.cursor/skills/playwright-constraints/SKILL.md)。
+**脚本**：发布图文 `xhs_publish_image_text.mjs`；发长文测试（调度中）`xhs_publish_longform_test.mjs`。文字生图时先调用 [gemini-api-image-generation](../.cursor/skills/gemini-api-image-generation/SKILL.md) 生图再走发布图文。须遵循第一级 [playwright-constraints](../.cursor/skills/playwright-constraints/SKILL.md)。
 
 ---
 
@@ -53,7 +59,7 @@
 | 能力 | 是否覆盖 | 说明 |
 |------|----------|------|
 | 登录（双站） | ✅ | xiaohongshu-login + xhs_login.mjs |
-| 发布 | ✅ | xiaohongshu-publish + publish_xhs.mjs |
+| 发布 | ✅ | xiaohongshu-publish + xhs_publish_image_text.mjs |
 | 读评论 | ✅ | xiaohongshu-comments + xhs_read_comments.mjs |
 | 回复评论 | ⚠️ | 入口说明有；暂无自动化脚本 |
 | 统计数据 | ✅ | xiaohongshu-creator-stats + xhs_creator_data.mjs |

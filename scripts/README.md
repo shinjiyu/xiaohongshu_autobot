@@ -14,14 +14,14 @@ node skills/<技能名>/scripts/<脚本名>.mjs [参数]
 |------|----------|--------------|
 | **xiaohongshu-login** | `skills/xiaohongshu-login/scripts/` | `node skills/xiaohongshu-login/scripts/xhs_login.mjs` |
 | | | `node skills/xiaohongshu-login/scripts/xhs_check_login_state.mjs` |
-| **xiaohongshu-publish** | `skills/xiaohongshu-publish/scripts/` | `node skills/xiaohongshu-publish/scripts/publish_xhs.mjs` |
+| **xiaohongshu-publish** | `skills/xiaohongshu-publish/scripts/` | `node skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs` |
 | | | `node skills/xiaohongshu-publish/scripts/xhs_publish_longform_test.mjs` |
 | | | `node skills/xiaohongshu-publish/scripts/xhs_explore_publish_forms.mjs` |
 | **xiaohongshu-comments** | `skills/xiaohongshu-comments/scripts/` | `node skills/xiaohongshu-comments/scripts/xhs_read_comments.mjs` |
 | | | `node skills/xiaohongshu-comments/scripts/xhs_explore_comments_step.mjs` 等 |
 | **xiaohongshu-creator-stats** | `skills/xiaohongshu-creator-stats/scripts/` | `node skills/xiaohongshu-creator-stats/scripts/xhs_creator_data.mjs` |
 
-发布流程使用的公共模块：`skills/xiaohongshu-publish/scripts/lib/xhs_add_topic_tag.mjs`（由 publish、longform_test 内部 import，无需直接运行）。
+发布流程使用的公共模块：`skills/xiaohongshu-publish/scripts/lib/xhs_add_topic_tag.mjs`（由 xhs_publish_image_text、xhs_publish_longform_test 内部 import，无需直接运行）。
 
 ## 环境要求
 

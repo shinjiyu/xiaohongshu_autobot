@@ -101,6 +101,6 @@
 
 ## 4. 后续可做的通用化
 
-- 在 `publish_xhs.mjs` 或子代理中提供**通用发布入口**：入参为 `images?: string[]`、`title?: string`、`content?: string`、`tags?: string[]`，内部只做「切到上传图文 → 传图（若有）→ 填标题/正文/标签」，不写死粤若规则。  
+- 在 `xhs_publish_image_text.mjs` 或子代理中提供**通用发布入口**：入参为 `images?: string[]`、`title?: string`、`content?: string`、`tags?: string[]`，内部只做「切到上传图文 → 传图（若有）→ 填标题/正文/标签」，不写死粤若规则。  
 - 写长文已纳入探索（`longFormDetail`）；若需自动化发布长文，可基于探索结果实现「切到写长文 → 填标题/正文/封面」的流程。  
 - 本文档仅基于一次探索；页面改版后需重新跑 `xhs_explore_publish_forms.mjs` 并更新本说明。

@@ -8,6 +8,6 @@
   },
   "scripts": {
     "login": "node skills/xiaohongshu-login/scripts/xhs_login.mjs",
-    "check-login": "node skills/xiaohongshu-publish/scripts/publish_xhs.mjs --check-login"
+    "check-login": "node skills/xiaohongshu-publish/scripts/xhs_publish_image_text.mjs --check-login"
   }
 }
